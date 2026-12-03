@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>João Pedro Coelho · Dados</title>
-<meta name="description" content="Portfólio de projetos em Data Science & AI João Pedro Coelho, Ciência de Dados e IA na PUC-SP.">
+<meta name="description" content="Portfólio de projetos em dados de João Pedro Coelho, estudante de Ciência de Dados e IA na PUC-SP.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -100,8 +100,8 @@ table.df{border-collapse:collapse;width:100%;min-width:720px;font-family:var(--m
 .etapas li{display:grid;grid-template-columns:auto 1fr;gap:12px}
 .etapas li::before{content:"→";font-family:var(--mono);color:var(--azul)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-family:var(--mono);font-size:.75rem;border:1px solid var(--tinta);padding:3px 8px}
-.tags span.mais{border-style:dashed;color:var(--tinta-suave);border-color:var(--tinta-suave)}
+.tags > span{font-family:var(--mono);font-size:.75rem;border:1px solid var(--tinta);padding:3px 8px}
+.tags > span.mais{border-style:dashed;color:var(--tinta-suave);border-color:var(--tinta-suave)}
 .repo{align-self:flex-start;display:inline-flex;flex-wrap:wrap;max-width:100%;gap:10px;align-items:baseline;font-family:var(--mono);font-size:.8125rem;color:var(--papel);background:var(--tinta);padding:8px 14px;text-decoration:none}
 .repo span{opacity:.65;overflow-wrap:anywhere}
 .repo:hover{background:var(--azul)}
@@ -117,6 +117,7 @@ figure .aviso{display:none;font-family:var(--mono);font-size:.75rem;color:var(--
 figure.vazio .aviso{display:block}
 figcaption{font-family:var(--mono);font-size:.75rem;color:var(--tinta-suave)}
 
+.rodape .links{display:flex;gap:16px;flex-wrap:wrap}
 .rodape{border-top:2px solid var(--tinta);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:.8125rem;color:var(--tinta-suave)}
 
 @media (max-width:760px){
@@ -163,9 +164,9 @@ html{scroll-behavior:smooth}
       <table class="df">
         <thead><tr><th></th><th>projeto</th><th>periodo</th><th>tecnica</th><th>ferramentas</th></tr></thead>
         <tbody>
-          <tr class="linha-df" tabindex="0" data-alvo="datamining"><td>0</td><td>Priorização de ajuda humanitária por perfis de países</td><td>set–out 2026</td><td>agrupamento</td><td>Pandas</td></tr>
+          <tr class="linha-df" tabindex="0" data-alvo="datamining"><td>0</td><td>Priorização de ajuda humanitária por perfis de países</td><td>set–out 2026</td><td>agrupamento</td><td>Python, Pandas</td></tr>
           <tr class="linha-df" tabindex="0" data-alvo="BI"><td>1</td><td>Dashboard de BI para ordens de serviço</td><td>jan–jun 2026</td><td>KPIs, automação</td><td>Power BI</td></tr>
-          <tr class="linha-df" tabindex="0" data-alvo="SGBD"><td>2</td><td>SGBD: catálogo de livros e usuários</td><td>jan–jun 2026</td><td>modelagem relacional</td><td>SQL</td></tr>
+          <tr class="linha-df" tabindex="0" data-alvo="SGBD"><td>2</td><td>SGBD: catálogo de livros e usuários</td><td>jan–jun 2026</td><td>modelagem relacional</td><td>SQL, MySQL</td></tr>
           <tr class="linha-df" tabindex="0" data-alvo="MortalidadePreditiva"><td>3</td><td>Modelagem preditiva de mortalidade em aves</td><td>fev 2026</td><td>regressão</td><td>Pandas, Scikit-Learn</td></tr>
         </tbody>
       </table>
@@ -200,7 +201,7 @@ html{scroll-behavior:smooth}
           <li>Guiné</li><li>Haiti</li><li>Mauritânia</li><li>Malawi</li><li>Timor-Leste</li>
         </ol>
       </div>
-      <div class="tags"><span>Análise de dados</span><span>Pandas</span><span class="mais">+3 competências</span></div>
+      <div class="tags"><span>Python</span><span>Pandas</span><span>Agrupamento</span><span>Análise de dados</span><span>Jupyter Notebook</span></div>
       <a class="repo" href="https://github.com/joaocoelho77/ajuda-humanitaria-perfis-paises" target="_blank" rel="noopener">ver no GitHub ↗ <span>ajuda-humanitaria-perfis-paises</span></a>
       <div class="midias">
         <figure><div class="quadro"><img src="assets/assets/mineracao-documentacao.png" alt="Documentação do projeto de mineração de dados" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/mineracao-documentacao.png</span></div><figcaption>Documentação do projeto</figcaption></figure>
@@ -231,10 +232,10 @@ html{scroll-behavior:smooth}
           <li>Sistema implementado e usado no dia a dia da operação da empresa.</li>
         </ul>
       </div>
-      <div class="tags"><span>Microsoft Power BI</span><span>Relatórios de KPI</span><span class="mais">+1 competência</span></div>
+      <div class="tags"><span>Microsoft Power BI</span><span>Relatórios de KPI</span><span>Automação de planilhas</span><span>Alertas por e-mail</span></div>
       <a class="repo" href="https://github.com/joaocoelho77/dashboard-ordens-servico-powerbi" target="_blank" rel="noopener">ver no GitHub ↗ <span>dashboard-ordens-servico-powerbi</span></a>
       <div class="midias">
-        <figure><div class="quadro"><img src="assets/assets/bi-dashboard.png" alt="Dashboard para análise e visualização de ordens de serviço e turnaround time" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/bi-dashboard.png</span></div><figcaption>Dashboard para análise e visualização de ordens de serviço e turnaround time</figcaption></figure>
+        <figure><div class="quadro"><img src="assets/assets/bi-dashboard.png" alt="Dashboard para análise e visualização de ordens de serviço e turnaround time" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/bi-dashboard.png</span></div><figcaption>Dashboard para análise e visualização de ordens de serviço e turnaround time (valores borrados)</figcaption></figure>
         <figure><div class="quadro"><img src="assets/assets/bi-fluxo.png" alt="Fluxo de trabalho para automatização e visualização" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/bi-fluxo.png</span></div><figcaption>Fluxo de trabalho para automatização e visualização</figcaption></figure>
       </div>
     </div>
@@ -259,8 +260,11 @@ html{scroll-behavior:smooth}
           <span>usuários</span><span>endereços</span><span>livros</span><span>autores</span><span>gêneros</span><span>editoras</span><span>idiomas</span><span>avaliações</span><span>status de leitura</span>
         </div>
       </div>
-      <div class="tags"><span>Modelagem de dados</span><span>Entrada de dados</span><span class="mais">+6 competências</span></div>
-      <a class="repo" href="https://github.com/joaocoelho77/sgbd-catalogo-livros" target="_blank" rel="noopener">ver no GitHub ↗ <span>sgbd-catalogo-livros</span></a>
+      <div class="tags"><span>SQL</span><span>MySQL</span><span>Modelagem de dados</span><span>Diagrama ER</span><span>Entrada de dados</span></div>
+      <div class="tags" style="gap:10px">
+        <a class="repo" href="https://joaocoelho77.github.io/sgbd-catalogo-livros/" target="_blank" rel="noopener">demonstração online ↗ <span>GitHub Pages</span></a>
+        <a class="repo" href="https://github.com/joaocoelho77/sgbd-catalogo-livros" target="_blank" rel="noopener">ver no GitHub ↗ <span>sgbd-catalogo-livros</span></a>
+      </div>
       <div class="midias">
         <figure><div class="quadro"><img src="assets/assets/sgbd-der.png" alt="Diagrama entidade-relacionamento" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/sgbd-der.png</span></div><figcaption>Diagrama entidade-relacionamento</figcaption></figure>
         <figure><div class="quadro"><img src="assets/assets/sgbd-documentacao.png" alt="Documentação do projeto de banco de dados" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/sgbd-documentacao.png</span></div><figcaption>Documentação do projeto</figcaption></figure>
@@ -298,7 +302,7 @@ html{scroll-behavior:smooth}
         <p class="rotulo">aprendizados</p>
         <p>Num modelo, a preparação dos dados pesa tanto quanto o algoritmo. Ser honesto com as métricas também conta: o R² mostrou que ainda faltam variáveis, e <span class="marca">adicioná-las é o próximo passo</span>.</p>
       </div>
-      <div class="tags"><span>Pandas</span><span>Scikit-Learn</span><span class="mais">+2 competências</span></div>
+      <div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-Learn</span><span>Regressão</span><span>Elastic Net · Lasso · Ridge</span></div>
       <a class="repo" href="https://github.com/joaocoelho77/mortalidade-aves-ml" target="_blank" rel="noopener">ver no GitHub ↗ <span>mortalidade-aves-ml</span></a>
       <div class="midias">
         <figure><div class="quadro"><img src="assets/assets/aves-esquema.png" alt="Esquema exemplificando o conteúdo do projeto" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/aves-esquema.png</span></div><figcaption>Esquema exemplificando o conteúdo do projeto</figcaption></figure>
@@ -308,7 +312,11 @@ html{scroll-behavior:smooth}
 
   <footer class="rodape">
     <span>João Pedro Coelho · Ciência de Dados e IA · PUC-SP</span>
-    <a href="https://www.linkedin.com/in/jo%C3%A3o-pedro-coelho-818282280" target="_blank" rel="noopener">linkedin.com/in/joão-pedro-coelho-818282280</a>
+    <span class="links">
+      <a href="https://github.com/joaocoelho77" target="_blank" rel="noopener">github.com/joaocoelho77</a>
+      <a href="https://www.linkedin.com/in/jo%C3%A3o-pedro-coelho-818282280" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:joaopedrocoelho2006@gmail.com">joaopedrocoelho2006@gmail.com</a>
+    </span>
   </footer>
 </div>
 
