@@ -164,7 +164,7 @@ html{scroll-behavior:smooth}
       <table class="df">
         <thead><tr><th></th><th>projeto</th><th>periodo</th><th>tecnica</th><th>ferramentas</th></tr></thead>
         <tbody>
-          <tr class="linha-df" tabindex="0" data-alvo="datamining"><td>0</td><td>Priorização de ajuda humanitária por perfis de países</td><td>set–out 2026</td><td>agrupamento</td><td>Python, Pandas</td></tr>
+          <tr class="linha-df" tabindex="0" data-alvo="datamining"><td>0</td><td>Priorização de ajuda humanitária por perfis de países</td><td>set–out 2026</td><td>K-Means, Ward</td><td>Python, Pandas, Scikit-Learn</td></tr>
           <tr class="linha-df" tabindex="0" data-alvo="BI"><td>1</td><td>Dashboard de BI para ordens de serviço</td><td>jan–jun 2026</td><td>KPIs, automação</td><td>Power BI</td></tr>
           <tr class="linha-df" tabindex="0" data-alvo="SGBD"><td>2</td><td>SGBD: catálogo de livros e usuários</td><td>jan–jun 2026</td><td>modelagem relacional</td><td>SQL, MySQL</td></tr>
           <tr class="linha-df" tabindex="0" data-alvo="MortalidadePreditiva"><td>3</td><td>Modelagem preditiva de mortalidade em aves</td><td>fev 2026</td><td>regressão</td><td>Pandas, Scikit-Learn</td></tr>
@@ -185,7 +185,7 @@ html{scroll-behavior:smooth}
     </aside>
     <div class="corpo">
       <h3>Priorização de ajuda humanitária por perfis de países</h3>
-      <p>Projeto de mineração e análise de dados que agrupa os 167 países da base em quatro perfis de necessidade, a partir de quatro indicadores: mortalidade infantil, renda per capita, inflação e extrema pobreza. Com base no resultado, a recomendação é <span class="marca">concentrar o fundo no Perfil 1</span>. Dentro desse perfil, um índice de necessidade ordena os países. Os demais perfis pedem estratégias diferentes.</p>
+      <p>Uma ONG precisa decidir para onde mandar um fundo de ajuda humanitária. Usamos aprendizado não supervisionado para agrupar os 167 países da base em quatro perfis de necessidade, a partir de quatro indicadores: mortalidade infantil, renda per capita, inflação e extrema pobreza. A recomendação é <span class="marca">concentrar o fundo no Perfil 1</span>, e um índice de necessidade ordena os países dentro dele. Os demais perfis pedem estratégias diferentes.</p>
       <div class="numeros">
         <div><b>167</b><small>países na base</small></div>
         <div><b>4</b><small>perfis de necessidade</small></div>
@@ -201,7 +201,32 @@ html{scroll-behavior:smooth}
           <li>Guiné</li><li>Haiti</li><li>Mauritânia</li><li>Malawi</li><li>Timor-Leste</li>
         </ol>
       </div>
-      <div class="tags"><span>Python</span><span>Pandas</span><span>Agrupamento</span><span>Análise de dados</span><span>Jupyter Notebook</span></div>
+      <div>
+        <p class="rotulo">preparação dos dados</p>
+        <ul class="etapas">
+          <li>Limpeza: 11 códigos-sentinela (99999, 100000) e 9 valores impossíveis viraram faltantes.</li>
+          <li>Escolha dos indicadores pela correlação de Spearman entre os 17 disponíveis, evitando variáveis redundantes.</li>
+          <li>Imputação dos faltantes com KNN (5 vizinhos, ponderado pela distância), em vez da mediana.</li>
+          <li>Transformação Yeo-Johnson para corrigir a assimetria (a da inflação caiu de 5,34 para 0,17), corte de outliers pelo IQR e padronização z-score.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="rotulo">modelos</p>
+        <ul class="etapas">
+          <li><span><b>K-Means</b> (modelo final), testado de k = 2 a 8 pelo método do cotovelo e pela silhueta; k = 4 deu perfis interpretáveis (silhueta 0,365).</span></li>
+          <li><span><b>Agrupamento hierárquico de Ward</b>, com dendrograma, para confirmar a estrutura de 4 grupos.</span></li>
+          <li><span><b>Ligação média</b> com distâncias euclidiana e Manhattan, como comparação.</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rotulo">validação</p>
+        <ul class="etapas">
+          <li>Estabilidade: o K-Means manteve ARI ≥ 0,86 entre 10 sementes aleatórias.</li>
+          <li>Concordância entre métodos: ARI de 0,66 entre K-Means e Ward.</li>
+          <li>Robustez: trocando o quarto indicador (gasto em saúde, esgoto, expectativa de vida), a estrutura dos grupos se manteve.</li>
+        </ul>
+      </div>
+      <div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-Learn</span><span>K-Means</span><span>Agrupamento hierárquico</span><span>Jupyter Notebook</span></div>
       <a class="repo" href="https://github.com/joaocoelho77/ajuda-humanitaria-perfis-paises" target="_blank" rel="noopener">ver no GitHub ↗ <span>ajuda-humanitaria-perfis-paises</span></a>
       <div class="midias">
         <figure><div class="quadro"><img src="assets/assets/perfis-paises.png" alt="Gráfico de dispersão dos países por perfil: mortalidade infantil e inflação versus renda" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/perfis-paises.png</span></div><figcaption>Países por perfil: cada ponto é um país; o Perfil 1 (vermelho) junta renda baixa e mortalidade infantil alta</figcaption></figure>
