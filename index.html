@@ -204,6 +204,8 @@ figure.der{max-width:520px}
       <a href="#BI">[2] BI</a>
       <a href="#SGBD">[3] SGBD</a>
       <a href="#MortalidadePreditiva">[4] Mortalidade preditiva</a>
+      <a href="#ecommerce">[5] E-commerce</a>
+      <a href="#compliance">[6] Hackathon RAG</a>
     </nav>
   </header>
 
@@ -221,6 +223,8 @@ figure.der{max-width:520px}
           <tr class="linha-df" tabindex="0" data-alvo="BI"><td>2</td><td>Dashboard de BI para ordens de serviço</td><td>jan–jun 2026</td><td>KPIs, automação</td><td>Power BI</td></tr>
           <tr class="linha-df" tabindex="0" data-alvo="SGBD"><td>3</td><td>SGBD: catálogo de livros e usuários</td><td>jan–jun 2026</td><td>modelagem relacional</td><td>SQL, MySQL</td></tr>
           <tr class="linha-df" tabindex="0" data-alvo="MortalidadePreditiva"><td>4</td><td>Modelagem preditiva de mortalidade em aves</td><td>fev 2026</td><td>regressão</td><td>Pandas, Scikit-Learn</td></tr>
+          <tr class="linha-df" tabindex="0" data-alvo="ecommerce"><td>5</td><td>Inteligência de clientes em e-commerce</td><td>nov–dez 2026</td><td>K-Means, PCA, Apriori</td><td>Python, Pandas, Scikit-Learn</td></tr>
+          <tr class="linha-df" tabindex="0" data-alvo="compliance"><td>6</td><td>Compliance que fala português (hackathon)</td><td>nov–dez 2026</td><td>RAG, guardrails</td><td>Python, FastAPI, Gemini</td></tr>
         </tbody>
       </table>
     </div>
@@ -387,6 +391,91 @@ figure.der{max-width:520px}
       <a class="repo" href="https://github.com/joaocoelho77/mortalidade-aves-ml" target="_blank" rel="noopener">ver no GitHub ↗ <span>mortalidade-aves-ml</span></a>
       <div class="midias">
         <figure class="unica"><div class="quadro"><img src="assets/assets/aves-esquema.png" alt="Esquema exemplificando o conteúdo do projeto" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/aves-esquema.png</span></div><figcaption>Esquema exemplificando o conteúdo do projeto</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <!-- 5 -->
+  <article class="registro" id="ecommerce">
+    <aside class="ficha">
+      <span class="idx">5</span>
+      <dl>
+        <div><dt>período</dt><dd>nov. 2026 – dez. 2026</dd></div>
+        <div><dt>equipe</dt><dd><a href="https://github.com/theoseraphim" target="_blank" rel="noopener">Théo Henrique</a>, <a href="https://github.com/Kaique-Munhoz" target="_blank" rel="noopener">Kaique</a></dd></div>
+        <div><dt>vínculo</dt><dd>PUC-SP · Mineração de Dados</dd></div>
+      </dl>
+    </aside>
+    <div class="corpo">
+      <h3>Inteligência de clientes em e-commerce</h3>
+      <p>Um ano de vendas de uma loja online britânica de presentes e decoração (base Online Retail II, UCI) transformado em decisões para marketing e operações. Cada bloco responde a uma pergunta e termina numa ação. O achado central: <span class="marca">16% dos clientes geram 64,5% do faturamento</span>.</p>
+      <div class="numeros">
+        <div><b>541.910</b><small>linhas na base bruta</small></div>
+        <div><b>4.334</b><small>clientes analisados</small></div>
+        <div><b>4</b><small>segmentos estáveis</small></div>
+        <div><b>73,8%</b><small>da variação em 2 eixos (PCA)</small></div>
+        <div><b>60</b><small>regras de associação (lift 5 a 18)</small></div>
+        <div><b>8</b><small>temas de compra</small></div>
+      </div>
+      <div>
+        <p class="rotulo">perguntas e técnicas</p>
+        <ul class="etapas">
+          <li><span><b>Preparação:</b> limpeza passo a passo (3,6% das linhas descartadas), 6 atributos por cliente, log1p e padronização.</span></li>
+          <li><span><b>Quem são os clientes?</b> K-Means, Mean-Shift e Affinity Propagation: fiéis de alto valor, regulares esfriando, recentes em formação e adormecidos.</span></li>
+          <li><span><b>Como ver os clientes num mapa?</b> PCA e t-SNE; os eixos viram "intensidade do relacionamento" e "jeito de comprar".</span></li>
+          <li><span><b>Quem foge do padrão?</b> z-score, Isolation Forest, LOF e One-Class SVM: grandes contas, atacado e estornos, sem evidência de fraude.</span></li>
+          <li><span><b>O que oferecer junto?</b> Apriori: variações da mesma coleção saem juntas.</span></li>
+          <li><span><b>Bônus:</b> aprendizado por dicionário para achar temas de compra e personalizar a vitrine.</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rotulo">entrega</p>
+        <ul class="etapas">
+          <li>Notebook documentado, do CSV bruto à tabela achado → ação, com área responsável e prioridade.</li>
+          <li>Relatório executivo de 6 páginas para marketing e operações.</li>
+        </ul>
+      </div>
+      <div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-Learn</span><span>K-Means</span><span>PCA · t-SNE</span><span>Detecção de anomalias</span><span>Apriori</span><span>Jupyter Notebook</span></div>
+      <a class="repo" href="https://github.com/joaocoelho77/inteligencia-clientes-ecommerce" target="_blank" rel="noopener">ver no GitHub ↗ <span>inteligencia-clientes-ecommerce</span></a>
+      <div class="midias">
+        <figure class="larga"><div class="quadro"><img src="assets/assets/ecommerce-segmentos.png" alt="Gráfico de barras com a participação de cada segmento em clientes e em faturamento" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/ecommerce-segmentos.png</span></div><figcaption>Os 4 segmentos: parte dos clientes versus parte do faturamento</figcaption></figure>
+        <figure class="larga"><div class="quadro"><img src="assets/assets/ecommerce-mapa.png" alt="Mapa dos clientes por segmento em PCA e t-SNE" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/ecommerce-mapa.png</span></div><figcaption>Clientes no mapa: PCA (eixos interpretáveis) e t-SNE</figcaption></figure>
+        <figure class="larga"><div class="quadro"><img src="assets/assets/ecommerce-regras.png" alt="As 10 regras de associação com maior lift" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/ecommerce-regras.png</span></div><figcaption>As 10 associações mais fortes entre produtos (lift)</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <!-- 6 -->
+  <article class="registro" id="compliance">
+    <aside class="ficha">
+      <span class="idx">6</span>
+      <dl>
+        <div><dt>período</dt><dd>nov. 2026 – dez. 2026</dd></div>
+        <div><dt>equipe</dt><dd>THJK Team: <a href="https://github.com/theoseraphim" target="_blank" rel="noopener">Théo Henrique</a>, Henrique, <a href="https://github.com/Kaique-Munhoz" target="_blank" rel="noopener">Kaique</a></dd></div>
+        <div><dt>vínculo</dt><dd>Hacklab Glina 2026 · Desafio 7</dd></div>
+      </dl>
+    </aside>
+    <div class="corpo">
+      <h3>Compliance que fala português: assistente RAG que cita a fonte</h3>
+      <p>Em compliance, uma resposta confiante e errada custa mais caro do que nenhuma resposta. O assistente responde dúvidas de investidores só com base nos documentos oficiais vigentes na data da pergunta, cita documento, versão e trecho, e, <span class="marca">na dúvida, diz que não sabe e encaminha para um humano</span>. Cenário 100% fictício, criado para o hackathon.</p>
+      <div>
+        <p class="rotulo">como funciona</p>
+        <ul class="etapas">
+          <li>Filtro de vigência: só entram documentos válidos na data de referência (regulamento com versões antiga, atual e futura).</li>
+          <li>Busca híbrida (BM25 + embeddings, combinadas por RRF), sem banco vetorial.</li>
+          <li>LLM com saída em JSON; a citação literal e os números são conferidos por código antes de a resposta sair.</li>
+          <li>Abstenção com encaminhamento quando falta evidência ou há conflito entre documentos.</li>
+          <li>Defesa contra prompt injection em camadas, incluindo textos ofuscados (Base64, leetspeak, letras embaralhadas).</li>
+          <li>Avaliação automatizada com split dev e holdout: recall, acerto, abstenção correta e resistência a ataques.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="rotulo">minha parte</p>
+        <p>Primeira versão do RAG em Python: busca nos documentos, assistente com o Gemini (pergunta isolada como dado, seguindo a recomendação do OWASP), registro de cada resposta com a fonte e scripts de avaliação.</p>
+      </div>
+      <div class="tags"><span>Python</span><span>RAG</span><span>FastAPI</span><span>Gemini</span><span>BM25</span><span>Guardrails</span><span>SQLite</span><span>Pytest</span></div>
+      <div class="tags" style="gap:10px">
+        <a class="repo" href="https://github.com/theoseraphim/compliance-ptbr-server" target="_blank" rel="noopener">projeto do time ↗ <span>compliance-ptbr-server</span></a>
+        <a class="repo" href="https://github.com/joaocoelho77/compliance-que-fala-portugues" target="_blank" rel="noopener">primeira versão ↗ <span>compliance-que-fala-portugues</span></a>
       </div>
     </div>
   </article>
