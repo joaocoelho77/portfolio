@@ -269,6 +269,7 @@ figure.der{max-width:520px}
       <a href="#SGBD">[3] SGBD</a>
       <a href="#MortalidadePreditiva">[4] Mortalidade preditiva</a>
       <a href="#compliance">[5] Hackathon RAG</a>
+      <a href="#triagem">[6] Triagem de roupas</a>
     </nav>
   </header>
 
@@ -292,6 +293,7 @@ figure.der{max-width:520px}
           <tr class="linha-df" tabindex="0" data-alvo="SGBD"><td>3</td><td>SGBD: catálogo de livros e usuários</td><td>jan–jun 2026</td><td>modelagem relacional</td><td>SQL, MySQL</td></tr>
           <tr class="linha-df" tabindex="0" data-alvo="MortalidadePreditiva"><td>4</td><td>Modelagem preditiva de mortalidade em aves</td><td>fev 2026</td><td>regressão</td><td>Pandas, Scikit-Learn</td></tr>
           <tr class="linha-df" tabindex="0" data-alvo="compliance"><td>5</td><td>Compliance que fala português (hackathon)</td><td>nov–dez 2026</td><td>RAG, guardrails</td><td>Python, FastAPI, Gemini</td></tr>
+          <tr class="linha-df" tabindex="0" data-alvo="triagem"><td>6</td><td>Triagem de roupas por visão computacional</td><td>out–dez 2026</td><td>visão computacional, grafos</td><td>Python, OpenCV, MediaPipe</td></tr>
         </tbody>
       </table>
     </div>
@@ -552,6 +554,52 @@ figure.der{max-width:520px}
       <div class="tags" style="gap:10px">
         <a class="repo" href="https://github.com/theoseraphim/compliance-ptbr-server" target="_blank" rel="noopener">projeto do time ↗ <span>compliance-ptbr-server</span></a>
         <a class="repo" href="https://github.com/joaocoelho77/compliance-que-fala-portugues" target="_blank" rel="noopener">primeira versão ↗ <span>compliance-que-fala-portugues</span></a>
+      </div>
+    </div>
+  </article>
+
+
+  <!-- 6 -->
+  <article class="registro" id="triagem">
+    <aside class="ficha">
+      <span class="idx">6</span>
+      <dl>
+        <div><dt>período</dt><dd>out. 2026 – dez. 2026</dd></div>
+        <div><dt>equipe</dt><dd>Beatriz, Maria Gabriela, <a href="https://github.com/gigimananas" target="_blank" rel="noopener">Giovanna</a></dd></div>
+        <div><dt>vínculo</dt><dd>PUC-SP · Projeto Integrado com a lavanderia Santa Lavandeira</dd></div>
+      </dl>
+    </aside>
+    <div class="corpo">
+      <h3>Da câmera de segurança ao sensor de processo: triagem de roupas por visão computacional</h3>
+      <p>A lavanderia só usava a câmera depois que algo dava errado, e uma avaria virava a palavra da loja contra a do cliente. Transformamos a câmera de cima da bancada em um sensor: o programa conta as peças, vê a funcionária apontar a avaria, mede em milímetros e <span class="marca">grava tudo num arquivo com horário e código de verificação</span>, sem dado de cliente. Roda no computador da loja, sem internet. Os vídeos da loja não foram cedidos, então testamos em vídeos públicos e cenas sintéticas, e <span class="marca">nenhuma meta foi atingida</span>.</p>
+      <div class="numeros">
+        <div><b>11/11</b><small>testes do módulo passando</small></div>
+        <div><b>12,1%</b><small>erro médio da medida (meta ≤ 5%)</small></div>
+        <div><b>8,2/min</b><small>falsos positivos de gesto</small></div>
+        <div><b>59 para 5</b><small>peças contadas × reais, no vídeo de dobra</small></div>
+      </div>
+      <div>
+        <p class="rotulo">o que foi entregue</p>
+        <ul class="etapas">
+          <li>Um comando que recebe o vídeo e devolve um JSON validado por contrato, com a linha do tempo de cada peça.</li>
+          <li>Gesto de avaria com MediaPipe e medida em mm com gabarito ArUco; sem câmera ou sem gabarito, o programa alerta e continua.</li>
+          <li>Tela de embalagem que confere peça por peça e bloqueia o fechamento se faltar ou sobrar.</li>
+          <li>Leitura em grafos: o fechamento do rol é um emparelhamento bipartido, que acha a peça trocada mesmo quando a contagem fecha (12 = 12).</li>
+        </ul>
+      </div>
+      <div>
+        <p class="rotulo">minha parte</p>
+        <p>Busca e documentação de 10 bases públicas com a licença de cada uma, a bancada sintética da medida em mm (108 cenas), a validação nos vídeos de dobra e o notebook de métricas com IC95. Também registrei o desvio do protocolo: sem os vídeos da loja, o diagnóstico mostrou que dobrar roupa não é triar roupa, e a regra de gesto precisaria exigir o indicador esticado e a mão parada fora da peça.</p>
+      </div>
+      <div>
+        <p class="rotulo">aprendizados</p>
+        <p>Reportar o número real vale mais que uma meta forçada. O que falta está dito: <span class="marca">medir na bancada real, contra a régua</span>.</p>
+      </div>
+      <div class="tags"><span>Python</span><span>OpenCV</span><span>MediaPipe</span><span>ArUco</span><span>NetworkX</span><span>Streamlit</span><span>Validação por contrato JSON</span></div>
+      <a class="repo" href="https://github.com/joaocoelho77/triagem-roupas-visao-computacional" target="_blank" rel="noopener">ver no GitHub ↗ <span>triagem-roupas-visao-computacional</span></a>
+      <div class="midias">
+        <figure><div class="quadro"><img src="assets/assets/triagem-grafo-bipartido.png" alt="Conferência da embalagem como emparelhamento num grafo bipartido" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/triagem-grafo-bipartido.png</span></div><figcaption>Conferência como grafo bipartido: a peça trocada fica sem par (dados simulados)</figcaption></figure>
+        <figure><div class="quadro"><img src="assets/assets/triagem-grafo-temporal.png" alt="Grafo temporal das avarias por peça" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/triagem-grafo-temporal.png</span></div><figcaption>Grafo temporal por peça (dados simulados)</figcaption></figure>
       </div>
     </div>
   </article>
