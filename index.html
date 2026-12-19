@@ -192,20 +192,82 @@ figure.unica{max-width:640px}
 figure.unica .quadro{background:transparent;border:0;min-height:0}
 figure.larga{grid-column:1/-1}
 figure.der{max-width:520px}
+/* ===== Liquid Glass (adaptado da skill liquid-glass para a web) =====
+   Regra da skill: vidro só na camada de navegação (barra do topo, abas, botões);
+   o conteúdo (cartões, tabela, gráficos) continua sólido. */
+:root{
+  --vidro-fundo:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.03) 100%),rgba(18,18,22,.58);
+  --vidro-borda:rgba(255,255,255,.16);
+  --vidro-filtro:blur(18px) saturate(190%) brightness(.85);
+  --vidro-sombra:
+    inset 0 1px 0 rgba(255,255,255,.38),      /* brilho especular na borda de cima */
+    inset 0 -1px 0 rgba(255,255,255,.07),
+    inset 0 0 24px rgba(255,255,255,.05),     /* espessura do vidro */
+    0 12px 32px -12px rgba(0,0,0,.75);
+}
+.vidro,.repo{position:relative;isolation:isolate;overflow:hidden;
+  background:var(--vidro-fundo);border:1px solid var(--vidro-borda);
+  -webkit-backdrop-filter:var(--vidro-filtro);backdrop-filter:var(--vidro-filtro);
+  box-shadow:var(--vidro-sombra)}
+/* reflexo que segue o cursor (equivalente ao .interactive()) */
+.vidro::after,.repo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(180px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.18),transparent 70%);
+  opacity:0;transition:opacity .3s}
+.vidro:hover::after,.repo:hover::after{opacity:1}
+
+/* barra do topo: um único "GlassEffectContainer", os links ficam dentro dele sem vidro próprio */
+.topo.vidro{position:sticky;background:var(--vidro-fundo);border-color:var(--vidro-borda);box-shadow:var(--vidro-sombra)}
+.topo nav a{color:#D1D1D6}
+.topo nav a:hover{background:rgba(255,255,255,.10);color:#FFFFFF}
+
+/* botões: vidro com tinta azul (como o .glassProminent) */
+.repo{background:linear-gradient(180deg,rgba(110,142,242,.34) 0%,rgba(110,142,242,.14) 100%);
+  border-color:rgba(194,210,250,.28);color:#FFFFFF;transition:transform .2s,background .2s}
+.repo span{color:#C2D2FA;opacity:1}
+.repo:hover{background:linear-gradient(180deg,rgba(110,142,242,.48) 0%,rgba(110,142,242,.22) 100%);transform:translateY(-1px)}
+
+/* grupo com abas */
+.grupo{display:flex;flex-direction:column;gap:20px;scroll-margin-top:96px}
+.grupo-topo{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.grupo-topo h2{font-family:var(--display);font-weight:700;font-size:1.75rem;letter-spacing:-.025em;margin:0}
+.grupo-topo h2 span{font-weight:500;font-size:.875rem;letter-spacing:0;color:var(--tinta-suave);margin-left:10px}
+.abas{display:inline-flex;gap:4px;padding:5px;border-radius:999px}
+.aba{position:relative;z-index:1;font:inherit;font-size:.875rem;font-weight:500;color:#A1A1A6;background:none;border:0;
+  padding:9px 18px;border-radius:999px;cursor:pointer;transition:color .25s}
+.aba:hover{color:#FFFFFF}
+.aba[aria-selected="true"]{color:#FFFFFF}
+.aba:focus-visible{outline:2px solid var(--azul-2);outline-offset:2px}
+/* a "gota" de vidro que desliza entre as abas (morphing) */
+.abas-indicador{position:absolute;top:5px;bottom:5px;left:0;width:var(--ind-w,0);transform:translateX(var(--ind-x,0));
+  border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px -4px rgba(0,0,0,.6);
+  transition:transform .45s cubic-bezier(.34,1.4,.5,1),width .45s cubic-bezier(.34,1.4,.5,1)}
+.registro[hidden]{display:none}
+
+/* acessibilidade, como a skill pede: transparência reduzida, contraste alto, movimento reduzido */
+@media (prefers-reduced-transparency:reduce){
+  .vidro,.repo,.topo.vidro{-webkit-backdrop-filter:none;backdrop-filter:none;background:#1C1C1E}
+  .repo{background:#2A3E7A}
+}
+@media (prefers-contrast:more){
+  .vidro,.repo{border-color:rgba(255,255,255,.6)}
+  .aba{color:#FFFFFF}
+}
+@media (prefers-reduced-motion:reduce){.abas-indicador{transition:none}}
+@media (max-width:760px){.topo.vidro{position:static}.abas{width:100%}.aba{flex:1;padding:9px 8px;white-space:nowrap;font-size:.8125rem}}
 </style>
 </head>
 <body>
 
 <div class="folha">
-  <header class="topo">
+  <header class="topo vidro">
     <strong>João Pedro Coelho</strong>
     <nav aria-label="Projetos">
       <a href="#datamining">[1] Data Mining</a>
       <a href="#BI">[2] BI</a>
       <a href="#SGBD">[3] SGBD</a>
       <a href="#MortalidadePreditiva">[4] Mortalidade preditiva</a>
-      <a href="#ecommerce">[5] E-commerce</a>
-      <a href="#compliance">[6] Hackathon RAG</a>
+      <a href="#compliance">[5] Hackathon RAG</a>
     </nav>
   </header>
 
@@ -219,80 +281,138 @@ figure.der{max-width:520px}
       <table class="df">
         <thead><tr><th></th><th>projeto</th><th>periodo</th><th>tecnica</th><th>ferramentas</th></tr></thead>
         <tbody>
-          <tr class="linha-df" tabindex="0" data-alvo="datamining"><td>1</td><td>Priorização de ajuda humanitária por perfis de países</td><td>set–out 2026</td><td>K-Means, Ward</td><td>Python, Pandas, Scikit-Learn</td></tr>
+          <tr class="linha-df" tabindex="0" data-alvo="paises"><td>1.1</td><td>Priorização de ajuda humanitária por perfis de países</td><td>set–out 2026</td><td>K-Means, Ward</td><td>Python, Pandas, Scikit-Learn</td></tr>
+          <tr class="linha-df" tabindex="0" data-alvo="ecommerce"><td>1.2</td><td>Inteligência de clientes em e-commerce</td><td>nov–dez 2026</td><td>K-Means, PCA, Apriori</td><td>Python, Pandas, Scikit-Learn</td></tr>
           <tr class="linha-df" tabindex="0" data-alvo="BI"><td>2</td><td>Dashboard de BI para ordens de serviço</td><td>jan–jun 2026</td><td>KPIs, automação</td><td>Power BI</td></tr>
           <tr class="linha-df" tabindex="0" data-alvo="SGBD"><td>3</td><td>SGBD: catálogo de livros e usuários</td><td>jan–jun 2026</td><td>modelagem relacional</td><td>SQL, MySQL</td></tr>
           <tr class="linha-df" tabindex="0" data-alvo="MortalidadePreditiva"><td>4</td><td>Modelagem preditiva de mortalidade em aves</td><td>fev 2026</td><td>regressão</td><td>Pandas, Scikit-Learn</td></tr>
-          <tr class="linha-df" tabindex="0" data-alvo="ecommerce"><td>5</td><td>Inteligência de clientes em e-commerce</td><td>nov–dez 2026</td><td>K-Means, PCA, Apriori</td><td>Python, Pandas, Scikit-Learn</td></tr>
-          <tr class="linha-df" tabindex="0" data-alvo="compliance"><td>6</td><td>Compliance que fala português (hackathon)</td><td>nov–dez 2026</td><td>RAG, guardrails</td><td>Python, FastAPI, Gemini</td></tr>
+          <tr class="linha-df" tabindex="0" data-alvo="compliance"><td>5</td><td>Compliance que fala português (hackathon)</td><td>nov–dez 2026</td><td>RAG, guardrails</td><td>Python, FastAPI, Gemini</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <!-- 1 -->
-  <article class="registro" id="datamining">
-    <aside class="ficha">
-      <span class="idx">1</span>
-      <dl>
-        <div><dt>período</dt><dd>set. 2026 – out. 2026</dd></div>
-        <div><dt>equipe</dt><dd><a href="https://github.com/Kaique-Munhoz" target="_blank" rel="noopener">Kaique</a>, <a href="https://github.com/theoseraphim" target="_blank" rel="noopener">Théo Henrique</a></dd></div>
-        <div><dt>vínculo</dt><dd>PUC-SP</dd></div>
-      </dl>
-    </aside>
-    <div class="corpo">
-      <h3>Priorização de ajuda humanitária por perfis de países</h3>
-      <p>Uma ONG precisa decidir para onde mandar um fundo de ajuda humanitária. Usamos aprendizado não supervisionado para agrupar os 167 países da base em quatro perfis de necessidade, a partir de quatro indicadores: mortalidade infantil, renda per capita, inflação e extrema pobreza. A recomendação é <span class="marca">concentrar o fundo no Perfil 1</span>, e um índice de necessidade ordena os países dentro dele. Os demais perfis pedem estratégias diferentes.</p>
-      <div class="numeros">
-        <div><b>167</b><small>países na base</small></div>
-        <div><b>4</b><small>perfis de necessidade</small></div>
-        <div><b>48</b><small>países no Perfil 1</small></div>
-        <div><b>88,75</b><small>mortes / mil nascimentos (mediana, P1)</small></div>
-        <div><b>US$ 1.860</b><small>renda mediana (P1)</small></div>
-        <div><b>55,45%</b><small>em extrema pobreza (P1)</small></div>
-      </div>
-      <div>
-        <p class="rotulo">índice de necessidade · top 10 do Perfil 1</p>
-        <ol class="ranking">
-          <li>Congo</li><li>Nigéria</li><li>Serra Leoa</li><li>Burundi</li><li>Angola</li>
-          <li>Guiné</li><li>Haiti</li><li>Mauritânia</li><li>Malawi</li><li>Timor-Leste</li>
-        </ol>
-      </div>
-      <div>
-        <p class="rotulo">preparação dos dados</p>
-        <ul class="etapas">
-          <li>Limpeza: 11 códigos-sentinela (99999, 100000) e 9 valores impossíveis viraram faltantes.</li>
-          <li>Escolha dos indicadores pela correlação de Spearman entre os 17 disponíveis, evitando variáveis redundantes.</li>
-          <li>Imputação dos faltantes com KNN (5 vizinhos, ponderado pela distância), em vez da mediana.</li>
-          <li>Transformação Yeo-Johnson para corrigir a assimetria (a da inflação caiu de 5,34 para 0,17), corte de outliers pelo IQR e padronização z-score.</li>
-        </ul>
-      </div>
-      <div>
-        <p class="rotulo">modelos</p>
-        <ul class="etapas">
-          <li><span><b>K-Means</b> (modelo final), testado de k = 2 a 8 pelo método do cotovelo e pela silhueta; k = 4 deu perfis interpretáveis (silhueta 0,365).</span></li>
-          <li><span><b>Agrupamento hierárquico de Ward</b>, com dendrograma, para confirmar a estrutura de 4 grupos.</span></li>
-          <li><span><b>Ligação média</b> com distâncias euclidiana e Manhattan, como comparação.</span></li>
-        </ul>
-      </div>
-      <div>
-        <p class="rotulo">validação</p>
-        <ul class="etapas">
-          <li>Estabilidade: o K-Means manteve ARI ≥ 0,86 entre 10 sementes aleatórias.</li>
-          <li>Concordância entre métodos: ARI de 0,66 entre K-Means e Ward.</li>
-          <li>Robustez: trocando o quarto indicador (gasto em saúde, esgoto, expectativa de vida), a estrutura dos grupos se manteve.</li>
-        </ul>
-      </div>
-      <div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-Learn</span><span>K-Means</span><span>Agrupamento hierárquico</span><span>Jupyter Notebook</span></div>
-      <a class="repo" href="https://github.com/joaocoelho77/ajuda-humanitaria-perfis-paises" target="_blank" rel="noopener">ver no GitHub ↗ <span>ajuda-humanitaria-perfis-paises</span></a>
-      <div class="midias">
-        <figure class="larga"><div class="quadro"><img src="assets/assets/perfis-paises.png" alt="Gráfico de dispersão dos países por perfil: mortalidade infantil e inflação versus renda" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/perfis-paises.png</span></div><figcaption>Resultado: cada ponto é um país; o Perfil 1 (vermelho) junta renda baixa e mortalidade infantil alta</figcaption></figure>
-        <figure class="der"><div class="quadro"><img src="assets/assets/correlacao-spearman.png" alt="Mapa de calor da correlação de Spearman entre os 17 indicadores" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/correlacao-spearman.png</span></div><figcaption>Correlação de Spearman entre os 17 indicadores, usada para escolher 4 indicadores pouco redundantes</figcaption></figure>
-        <figure class="larga"><div class="quadro"><img src="assets/assets/cotovelo-silhueta.png" alt="Gráficos do método do cotovelo (inércia) e da silhueta para k de 2 a 8" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/cotovelo-silhueta.png</span></div><figcaption>Escolha do número de grupos: método do cotovelo e silhueta do K-Means, de k = 2 a 8</figcaption></figure>
-        <figure class="larga"><div class="quadro"><img src="assets/assets/dendrograma.png" alt="Dendrograma do agrupamento hierárquico de Ward com corte em k = 4" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/dendrograma.png</span></div><figcaption>Dendrograma de Ward dos 167 países, com o corte em 4 grupos que confirma o K-Means</figcaption></figure>
+  <section class="grupo" id="datamining" aria-label="Data Mining">
+    <div class="grupo-topo">
+      <h2>Data Mining <span>2 projetos · PUC-SP</span></h2>
+      <div class="abas vidro" role="tablist" aria-label="Projetos de Data Mining">
+        <span class="abas-indicador" aria-hidden="true"></span>
+        <button class="aba" role="tab" id="aba-paises" aria-controls="paises" aria-selected="true">Ajuda humanitária</button>
+        <button class="aba" role="tab" id="aba-ecommerce" aria-controls="ecommerce" aria-selected="false" tabindex="-1">Clientes de e-commerce</button>
       </div>
     </div>
-  </article>
+    <article class="registro" id="paises" role="tabpanel" aria-labelledby="aba-paises">
+      <aside class="ficha">
+        <span class="idx">1.1</span>
+        <dl>
+          <div><dt>período</dt><dd>set. 2026 – out. 2026</dd></div>
+          <div><dt>equipe</dt><dd><a href="https://github.com/Kaique-Munhoz" target="_blank" rel="noopener">Kaique</a>, <a href="https://github.com/theoseraphim" target="_blank" rel="noopener">Théo Henrique</a></dd></div>
+          <div><dt>vínculo</dt><dd>PUC-SP</dd></div>
+        </dl>
+      </aside>
+      <div class="corpo">
+        <h3>Priorização de ajuda humanitária por perfis de países</h3>
+        <p>Uma ONG precisa decidir para onde mandar um fundo de ajuda humanitária. Usamos aprendizado não supervisionado para agrupar os 167 países da base em quatro perfis de necessidade, a partir de quatro indicadores: mortalidade infantil, renda per capita, inflação e extrema pobreza. A recomendação é <span class="marca">concentrar o fundo no Perfil 1</span>, e um índice de necessidade ordena os países dentro dele. Os demais perfis pedem estratégias diferentes.</p>
+        <div class="numeros">
+          <div><b>167</b><small>países na base</small></div>
+          <div><b>4</b><small>perfis de necessidade</small></div>
+          <div><b>48</b><small>países no Perfil 1</small></div>
+          <div><b>88,75</b><small>mortes / mil nascimentos (mediana, P1)</small></div>
+          <div><b>US$ 1.860</b><small>renda mediana (P1)</small></div>
+          <div><b>55,45%</b><small>em extrema pobreza (P1)</small></div>
+        </div>
+        <div>
+          <p class="rotulo">índice de necessidade · top 10 do Perfil 1</p>
+          <ol class="ranking">
+            <li>Congo</li><li>Nigéria</li><li>Serra Leoa</li><li>Burundi</li><li>Angola</li>
+            <li>Guiné</li><li>Haiti</li><li>Mauritânia</li><li>Malawi</li><li>Timor-Leste</li>
+          </ol>
+        </div>
+        <div>
+          <p class="rotulo">preparação dos dados</p>
+          <ul class="etapas">
+            <li>Limpeza: 11 códigos-sentinela (99999, 100000) e 9 valores impossíveis viraram faltantes.</li>
+            <li>Escolha dos indicadores pela correlação de Spearman entre os 17 disponíveis, evitando variáveis redundantes.</li>
+            <li>Imputação dos faltantes com KNN (5 vizinhos, ponderado pela distância), em vez da mediana.</li>
+            <li>Transformação Yeo-Johnson para corrigir a assimetria (a da inflação caiu de 5,34 para 0,17), corte de outliers pelo IQR e padronização z-score.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="rotulo">modelos</p>
+          <ul class="etapas">
+            <li><span><b>K-Means</b> (modelo final), testado de k = 2 a 8 pelo método do cotovelo e pela silhueta; k = 4 deu perfis interpretáveis (silhueta 0,365).</span></li>
+            <li><span><b>Agrupamento hierárquico de Ward</b>, com dendrograma, para confirmar a estrutura de 4 grupos.</span></li>
+            <li><span><b>Ligação média</b> com distâncias euclidiana e Manhattan, como comparação.</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="rotulo">validação</p>
+          <ul class="etapas">
+            <li>Estabilidade: o K-Means manteve ARI ≥ 0,86 entre 10 sementes aleatórias.</li>
+            <li>Concordância entre métodos: ARI de 0,66 entre K-Means e Ward.</li>
+            <li>Robustez: trocando o quarto indicador (gasto em saúde, esgoto, expectativa de vida), a estrutura dos grupos se manteve.</li>
+          </ul>
+        </div>
+        <div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-Learn</span><span>K-Means</span><span>Agrupamento hierárquico</span><span>Jupyter Notebook</span></div>
+        <a class="repo" href="https://github.com/joaocoelho77/ajuda-humanitaria-perfis-paises" target="_blank" rel="noopener">ver no GitHub ↗ <span>ajuda-humanitaria-perfis-paises</span></a>
+        <div class="midias">
+          <figure class="larga"><div class="quadro"><img src="assets/assets/perfis-paises.png" alt="Gráfico de dispersão dos países por perfil: mortalidade infantil e inflação versus renda" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/perfis-paises.png</span></div><figcaption>Resultado: cada ponto é um país; o Perfil 1 (vermelho) junta renda baixa e mortalidade infantil alta</figcaption></figure>
+          <figure class="der"><div class="quadro"><img src="assets/assets/correlacao-spearman.png" alt="Mapa de calor da correlação de Spearman entre os 17 indicadores" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/correlacao-spearman.png</span></div><figcaption>Correlação de Spearman entre os 17 indicadores, usada para escolher 4 indicadores pouco redundantes</figcaption></figure>
+          <figure class="larga"><div class="quadro"><img src="assets/assets/cotovelo-silhueta.png" alt="Gráficos do método do cotovelo (inércia) e da silhueta para k de 2 a 8" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/cotovelo-silhueta.png</span></div><figcaption>Escolha do número de grupos: método do cotovelo e silhueta do K-Means, de k = 2 a 8</figcaption></figure>
+          <figure class="larga"><div class="quadro"><img src="assets/assets/dendrograma.png" alt="Dendrograma do agrupamento hierárquico de Ward com corte em k = 4" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/dendrograma.png</span></div><figcaption>Dendrograma de Ward dos 167 países, com o corte em 4 grupos que confirma o K-Means</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="registro" id="ecommerce" role="tabpanel" aria-labelledby="aba-ecommerce" hidden>
+      <aside class="ficha">
+        <span class="idx">1.2</span>
+        <dl>
+          <div><dt>período</dt><dd>nov. 2026 – dez. 2026</dd></div>
+          <div><dt>equipe</dt><dd><a href="https://github.com/theoseraphim" target="_blank" rel="noopener">Théo Henrique</a>, <a href="https://github.com/Kaique-Munhoz" target="_blank" rel="noopener">Kaique</a></dd></div>
+          <div><dt>vínculo</dt><dd>PUC-SP · Mineração de Dados</dd></div>
+        </dl>
+      </aside>
+      <div class="corpo">
+        <h3>Inteligência de clientes em e-commerce</h3>
+        <p>Um ano de vendas de uma loja online britânica de presentes e decoração (base Online Retail II, UCI) transformado em decisões para marketing e operações. Cada bloco responde a uma pergunta e termina numa ação. O achado central: <span class="marca">16% dos clientes geram 64,5% do faturamento</span>.</p>
+        <div class="numeros">
+          <div><b>541.910</b><small>linhas na base bruta</small></div>
+          <div><b>4.334</b><small>clientes analisados</small></div>
+          <div><b>4</b><small>segmentos estáveis</small></div>
+          <div><b>73,8%</b><small>da variação em 2 eixos (PCA)</small></div>
+          <div><b>60</b><small>regras de associação (lift 5 a 18)</small></div>
+          <div><b>8</b><small>temas de compra</small></div>
+        </div>
+        <div>
+          <p class="rotulo">perguntas e técnicas</p>
+          <ul class="etapas">
+            <li><span><b>Preparação:</b> limpeza passo a passo (3,6% das linhas descartadas), 6 atributos por cliente, log1p e padronização.</span></li>
+            <li><span><b>Quem são os clientes?</b> K-Means, Mean-Shift e Affinity Propagation: fiéis de alto valor, regulares esfriando, recentes em formação e adormecidos.</span></li>
+            <li><span><b>Como ver os clientes num mapa?</b> PCA e t-SNE; os eixos viram "intensidade do relacionamento" e "jeito de comprar".</span></li>
+            <li><span><b>Quem foge do padrão?</b> z-score, Isolation Forest, LOF e One-Class SVM: grandes contas, atacado e estornos, sem evidência de fraude.</span></li>
+            <li><span><b>O que oferecer junto?</b> Apriori: variações da mesma coleção saem juntas.</span></li>
+            <li><span><b>Bônus:</b> aprendizado por dicionário para achar temas de compra e personalizar a vitrine.</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="rotulo">entrega</p>
+          <ul class="etapas">
+            <li>Notebook documentado, do CSV bruto à tabela achado → ação, com área responsável e prioridade.</li>
+            <li>Relatório executivo de 6 páginas para marketing e operações.</li>
+          </ul>
+        </div>
+        <div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-Learn</span><span>K-Means</span><span>PCA · t-SNE</span><span>Detecção de anomalias</span><span>Apriori</span><span>Jupyter Notebook</span></div>
+        <a class="repo" href="https://github.com/joaocoelho77/inteligencia-clientes-ecommerce" target="_blank" rel="noopener">ver no GitHub ↗ <span>inteligencia-clientes-ecommerce</span></a>
+        <div class="midias">
+          <figure class="larga"><div class="quadro"><img src="assets/assets/ecommerce-segmentos.png" alt="Gráfico de barras com a participação de cada segmento em clientes e em faturamento" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/ecommerce-segmentos.png</span></div><figcaption>Os 4 segmentos: parte dos clientes versus parte do faturamento</figcaption></figure>
+          <figure class="larga"><div class="quadro"><img src="assets/assets/ecommerce-mapa.png" alt="Mapa dos clientes por segmento em PCA e t-SNE" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/ecommerce-mapa.png</span></div><figcaption>Clientes no mapa: PCA (eixos interpretáveis) e t-SNE</figcaption></figure>
+          <figure class="larga"><div class="quadro"><img src="assets/assets/ecommerce-regras.png" alt="As 10 regras de associação com maior lift" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/ecommerce-regras.png</span></div><figcaption>As 10 associações mais fortes entre produtos (lift)</figcaption></figure>
+        </div>
+      </div>
+    </article>
+  </section>
 
   <!-- 2 -->
   <article class="registro" id="BI">
@@ -396,58 +516,9 @@ figure.der{max-width:520px}
   </article>
 
   <!-- 5 -->
-  <article class="registro" id="ecommerce">
-    <aside class="ficha">
-      <span class="idx">5</span>
-      <dl>
-        <div><dt>período</dt><dd>nov. 2026 – dez. 2026</dd></div>
-        <div><dt>equipe</dt><dd><a href="https://github.com/theoseraphim" target="_blank" rel="noopener">Théo Henrique</a>, <a href="https://github.com/Kaique-Munhoz" target="_blank" rel="noopener">Kaique</a></dd></div>
-        <div><dt>vínculo</dt><dd>PUC-SP · Mineração de Dados</dd></div>
-      </dl>
-    </aside>
-    <div class="corpo">
-      <h3>Inteligência de clientes em e-commerce</h3>
-      <p>Um ano de vendas de uma loja online britânica de presentes e decoração (base Online Retail II, UCI) transformado em decisões para marketing e operações. Cada bloco responde a uma pergunta e termina numa ação. O achado central: <span class="marca">16% dos clientes geram 64,5% do faturamento</span>.</p>
-      <div class="numeros">
-        <div><b>541.910</b><small>linhas na base bruta</small></div>
-        <div><b>4.334</b><small>clientes analisados</small></div>
-        <div><b>4</b><small>segmentos estáveis</small></div>
-        <div><b>73,8%</b><small>da variação em 2 eixos (PCA)</small></div>
-        <div><b>60</b><small>regras de associação (lift 5 a 18)</small></div>
-        <div><b>8</b><small>temas de compra</small></div>
-      </div>
-      <div>
-        <p class="rotulo">perguntas e técnicas</p>
-        <ul class="etapas">
-          <li><span><b>Preparação:</b> limpeza passo a passo (3,6% das linhas descartadas), 6 atributos por cliente, log1p e padronização.</span></li>
-          <li><span><b>Quem são os clientes?</b> K-Means, Mean-Shift e Affinity Propagation: fiéis de alto valor, regulares esfriando, recentes em formação e adormecidos.</span></li>
-          <li><span><b>Como ver os clientes num mapa?</b> PCA e t-SNE; os eixos viram "intensidade do relacionamento" e "jeito de comprar".</span></li>
-          <li><span><b>Quem foge do padrão?</b> z-score, Isolation Forest, LOF e One-Class SVM: grandes contas, atacado e estornos, sem evidência de fraude.</span></li>
-          <li><span><b>O que oferecer junto?</b> Apriori: variações da mesma coleção saem juntas.</span></li>
-          <li><span><b>Bônus:</b> aprendizado por dicionário para achar temas de compra e personalizar a vitrine.</span></li>
-        </ul>
-      </div>
-      <div>
-        <p class="rotulo">entrega</p>
-        <ul class="etapas">
-          <li>Notebook documentado, do CSV bruto à tabela achado → ação, com área responsável e prioridade.</li>
-          <li>Relatório executivo de 6 páginas para marketing e operações.</li>
-        </ul>
-      </div>
-      <div class="tags"><span>Python</span><span>Pandas</span><span>Scikit-Learn</span><span>K-Means</span><span>PCA · t-SNE</span><span>Detecção de anomalias</span><span>Apriori</span><span>Jupyter Notebook</span></div>
-      <a class="repo" href="https://github.com/joaocoelho77/inteligencia-clientes-ecommerce" target="_blank" rel="noopener">ver no GitHub ↗ <span>inteligencia-clientes-ecommerce</span></a>
-      <div class="midias">
-        <figure class="larga"><div class="quadro"><img src="assets/assets/ecommerce-segmentos.png" alt="Gráfico de barras com a participação de cada segmento em clientes e em faturamento" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/ecommerce-segmentos.png</span></div><figcaption>Os 4 segmentos: parte dos clientes versus parte do faturamento</figcaption></figure>
-        <figure class="larga"><div class="quadro"><img src="assets/assets/ecommerce-mapa.png" alt="Mapa dos clientes por segmento em PCA e t-SNE" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/ecommerce-mapa.png</span></div><figcaption>Clientes no mapa: PCA (eixos interpretáveis) e t-SNE</figcaption></figure>
-        <figure class="larga"><div class="quadro"><img src="assets/assets/ecommerce-regras.png" alt="As 10 regras de associação com maior lift" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"><span class="aviso">assets/assets/ecommerce-regras.png</span></div><figcaption>As 10 associações mais fortes entre produtos (lift)</figcaption></figure>
-      </div>
-    </div>
-  </article>
-
-  <!-- 6 -->
   <article class="registro" id="compliance">
     <aside class="ficha">
-      <span class="idx">6</span>
+      <span class="idx">5</span>
       <dl>
         <div><dt>período</dt><dd>nov. 2026 – dez. 2026</dd></div>
         <div><dt>equipe</dt><dd>THJK Team: <a href="https://github.com/theoseraphim" target="_blank" rel="noopener">Théo Henrique</a>, Henrique, <a href="https://github.com/Kaique-Munhoz" target="_blank" rel="noopener">Kaique</a></dd></div>
@@ -491,8 +562,52 @@ figure.der{max-width:520px}
 </div>
 
 <script>
+/* abas do grupo Data Mining (padrão WAI-ARIA tabs) */
+var abas = Array.prototype.slice.call(document.querySelectorAll('.aba'));
+var lista = document.querySelector('.abas');
+function moverIndicador(aba){
+  lista.style.setProperty('--ind-x', aba.offsetLeft + 'px');
+  lista.style.setProperty('--ind-w', aba.offsetWidth + 'px');
+}
+function abrirAba(id, foco){
+  abas.forEach(function(a){
+    var ativa = a.getAttribute('aria-controls') === id;
+    a.setAttribute('aria-selected', ativa);
+    a.tabIndex = ativa ? 0 : -1;
+    document.getElementById(a.getAttribute('aria-controls')).hidden = !ativa;
+    if (ativa){ moverIndicador(a); if (foco) a.focus(); }
+  });
+}
+abas.forEach(function(a, i){
+  a.addEventListener('click', function(){ abrirAba(a.getAttribute('aria-controls')); });
+  a.addEventListener('keydown', function(e){
+    var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (d){ e.preventDefault(); abrirAba(abas[(i + d + abas.length) % abas.length].getAttribute('aria-controls'), true); }
+  });
+});
+window.addEventListener('resize', function(){ moverIndicador(document.querySelector('.aba[aria-selected="true"]')); });
+
+/* vai até um registro; se ele estiver numa aba, abre a aba antes */
+function irPara(id){
+  var alvo = document.getElementById(id);
+  if (!alvo) return;
+  if (alvo.getAttribute('role') === 'tabpanel'){ abrirAba(id); alvo = alvo.closest('.grupo'); }
+  alvo.scrollIntoView({behavior:'smooth'});
+}
+abrirAba(location.hash === '#ecommerce' ? 'ecommerce' : 'paises');
+if (location.hash === '#ecommerce' || location.hash === '#paises') irPara(location.hash.slice(1));
+
+/* reflexo de luz que segue o cursor no vidro (como o .interactive() da Apple) */
+document.querySelectorAll('.vidro, .repo').forEach(function(el){
+  el.addEventListener('pointermove', function(e){
+    var r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+
 document.querySelectorAll('.linha-df').forEach(function(tr){
-  function ir(){ document.getElementById(tr.dataset.alvo).scrollIntoView({behavior:'smooth'}); }
+  function ir(){ irPara(tr.dataset.alvo); }
   tr.addEventListener('click', ir);
   tr.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); ir(); } });
 });
