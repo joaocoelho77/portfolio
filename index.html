@@ -41,7 +41,7 @@ body{
   padding-left:max(20px,env(safe-area-inset-left,0px));
   padding-right:max(20px,env(safe-area-inset-right,0px));
 }
-.folha{max-width:none;margin:0 auto;padding-block:20px 72px;display:flex;flex-direction:column;gap:96px}
+.folha{max-width:90%;margin:0 auto;padding-block:20px 72px;display:flex;flex-direction:column;gap:96px}
 a{color:var(--azul);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
 a:focus-visible,.linha-df:focus-visible{outline:2px solid var(--azul);outline-offset:3px;border-radius:8px}
@@ -136,7 +136,7 @@ figcaption{font-size:.8125rem;color:var(--tinta-suave)}
   .registro{grid-template-columns:1fr;gap:20px;padding:26px;border-radius:26px}
   .ficha{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:12px 24px}
   .ficha .idx{font-size:3rem}
-  .folha{gap:56px}
+  .folha{gap:56px;max-width:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 html{scroll-behavior:smooth}
