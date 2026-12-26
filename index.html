@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#12060A">
 <title>João Pedro Coelho · Dados</title>
 <meta name="description" content="Portfólio de projetos em dados de João Pedro Coelho, estudante de Ciência de Dados e IA na PUC-SP.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,49 +143,49 @@ html{scroll-behavior:smooth}
 
 /* escuro, estilo Apple: preto profundo, cartões grafite, azul só nos destaques */
 :root{
-  --papel:#141416;
+  --papel:#1F0C13;
   --papel-2:rgba(255,255,255,.05);
   --tinta:#F5F5F7;
   --tinta-suave:#A1A1A6;
-  --azul:#6E8EF2;
-  --azul-2:#8EAAF0;
-  --azul-3:#C2D2FA;
+  --azul:#ED7E5F;
+  --azul-2:#F7BE6D;
+  --azul-3:#FBDCAE;
   --linha:rgba(255,255,255,.08);
   --sombra:0 1px 0 rgba(255,255,255,.04) inset,0 30px 60px -30px rgba(0,0,0,.8);
   color-scheme:dark;
 }
-html{background:#000}
+html{background:#12060A}
 body{
   background:
-    radial-gradient(900px 520px at 80% -8%, rgba(42,92,230,.35), transparent 60%),
-    radial-gradient(700px 420px at 5% 10%, rgba(91,131,235,.16), transparent 60%),
-    #000;
+    radial-gradient(900px 520px at 80% -8%, rgba(204,88,99,.38), transparent 60%),
+    radial-gradient(700px 420px at 5% 10%, rgba(66,102,122,.40), transparent 60%),
+    #12060A;
   background-repeat:no-repeat;min-height:100vh;
 }
-.topo{background:rgba(22,22,24,.72);border-color:rgba(255,255,255,.08);box-shadow:0 10px 30px -12px rgba(0,0,0,.8)}
+.topo{background:rgba(40,12,22,.72);border-color:rgba(255,255,255,.08);box-shadow:0 10px 30px -12px rgba(0,0,0,.8)}
 .topo nav a:hover{background:rgba(255,255,255,.08);color:#FFFFFF}
-.abertura h1{background:linear-gradient(180deg,#FFFFFF 30%,#A9BEF5 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.abertura h1{background:linear-gradient(90deg,#F7BE6D,#ED7E5F 55%,#CC5863);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .abertura h1 span{color:var(--tinta-suave);-webkit-text-fill-color:var(--tinta-suave)}
-.terminal{background:rgba(28,28,30,.7);border-color:rgba(255,255,255,.08);color:#E5E5EA}
+.terminal{background:rgba(36,13,22,.7);border-color:rgba(255,255,255,.08);color:#E5E5EA}
 .terminal .p{color:var(--azul-2)}
 .terminal .c{color:#6E6E73}
-.df-wrap,.registro{background:linear-gradient(180deg,#18181B 0%,#121214 100%);border-color:rgba(255,255,255,.08)}
-.df thead th{background:rgba(255,255,255,.03)}
+.df-wrap,.registro{background:linear-gradient(180deg,#240D16 0%,#17080E 100%);border-color:rgba(255,255,255,.08)}
+.df thead th{background:#42667A;color:#FFFFFF}
 .linha-df:hover{background:rgba(255,255,255,.04)}
 .df td:first-child{color:var(--azul-2)}
-.ficha .idx{background:linear-gradient(160deg,#FFFFFF,#6E8EF2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ficha .idx{background:linear-gradient(160deg,#FFFFFF,#ED7E5F);-webkit-background-clip:text;background-clip:text;color:transparent}
 .corpo p,.etapas li{color:#D1D1D6}
 .numeros div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
-.numeros b{background:linear-gradient(180deg,#FFFFFF,#A9BEF5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.numeros b{background:linear-gradient(180deg,#FFFFFF,#F7BE6D);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ranking li{background:rgba(255,255,255,.04)}
 .rotulo{color:var(--azul-2)}
 .etapas li::before{background:var(--azul)}
-.tags > span{background:rgba(110,142,242,.14);color:#B4C6F7}
+.tags > span{background:rgba(237,126,95,.14);color:#FBD49A}
 .repo{background:#F5F5F7;color:#000;box-shadow:none}
 .repo span{color:#3A3A3C;opacity:1}
 .repo:hover{background:#FFFFFF}
-.marca{background:linear-gradient(transparent 55%,rgba(110,142,242,.45) 55%)}
-figure .quadro{background:#1C1C1E;border-color:rgba(255,255,255,.08)}
+.marca{background:linear-gradient(transparent 55%,rgba(237,126,95,.45) 55%)}
+figure .quadro{background:#2A111B;border-color:rgba(255,255,255,.08)}
 .rodape{border-top-color:rgba(255,255,255,.1)}
 a{color:var(--azul-2)}
 figure.unica{max-width:640px}
@@ -196,7 +196,7 @@ figure.der{max-width:520px}
    Regra da skill: vidro só na camada de navegação (barra do topo, abas, botões);
    o conteúdo (cartões, tabela, gráficos) continua sólido. */
 :root{
-  --vidro-fundo:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.03) 100%),rgba(18,18,22,.58);
+  --vidro-fundo:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.03) 100%),rgba(40,12,22,.58);
   --vidro-borda:rgba(255,255,255,.16);
   --vidro-filtro:blur(18px) saturate(190%) brightness(.85);
   --vidro-sombra:
@@ -221,10 +221,10 @@ figure.der{max-width:520px}
 .topo nav a:hover{background:rgba(255,255,255,.10);color:#FFFFFF}
 
 /* botões: vidro com tinta azul (como o .glassProminent) */
-.repo{background:linear-gradient(180deg,rgba(110,142,242,.34) 0%,rgba(110,142,242,.14) 100%);
-  border-color:rgba(194,210,250,.28);color:#FFFFFF;transition:transform .2s,background .2s}
-.repo span{color:#C2D2FA;opacity:1}
-.repo:hover{background:linear-gradient(180deg,rgba(110,142,242,.48) 0%,rgba(110,142,242,.22) 100%);transform:translateY(-1px)}
+.repo{background:linear-gradient(180deg,rgba(237,126,95,.34) 0%,rgba(237,126,95,.14) 100%);
+  border-color:rgba(247,190,109,.28);color:#FFFFFF;transition:transform .2s,background .2s}
+.repo span{color:#FBDCAE;opacity:1}
+.repo:hover{background:linear-gradient(180deg,rgba(237,126,95,.48) 0%,rgba(237,126,95,.22) 100%);transform:translateY(-1px)}
 
 /* grupo com abas */
 .grupo{display:flex;flex-direction:column;gap:20px;scroll-margin-top:96px}
@@ -247,8 +247,8 @@ figure.der{max-width:520px}
 
 /* acessibilidade, como a skill pede: transparência reduzida, contraste alto, movimento reduzido */
 @media (prefers-reduced-transparency:reduce){
-  .vidro,.repo,.topo.vidro{-webkit-backdrop-filter:none;backdrop-filter:none;background:#1C1C1E}
-  .repo{background:#2A3E7A}
+  .vidro,.repo,.topo.vidro{-webkit-backdrop-filter:none;backdrop-filter:none;background:#2A111B}
+  .repo{background:#5E172D}
 }
 @media (prefers-contrast:more){
   .vidro,.repo{border-color:rgba(255,255,255,.6)}
