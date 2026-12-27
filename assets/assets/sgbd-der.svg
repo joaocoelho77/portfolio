@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 690" width="1180" height="690" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+<rect width="1180" height="690" fill="#FFFFFF"/>
+<polyline fill="none" stroke="#5B7A9D" stroke-width="1.6" points="260,70 200,70"/>
+<polyline fill="none" stroke="#5B7A9D" stroke-width="1.6" points="350,118 350,190"/>
+<polyline fill="none" stroke="#5B7A9D" stroke-width="1.6" points="260,230 200,230"/>
+<polyline fill="none" stroke="#5B7A9D" stroke-width="1.6" points="260,350 200,350"/>
+<polyline fill="none" stroke="#5B7A9D" stroke-width="1.6" points="350,530 350,400"/>
+<polyline fill="none" stroke="#5B7A9D" stroke-width="1.6" points="260,570 200,570"/>
+<polyline fill="none" stroke="#5B7A9D" stroke-width="1.6" points="500,200 470,200 470,240 440,240"/>
+<polyline fill="none" stroke="#5B7A9D" stroke-width="1.6" points="680,180 710,180 710,190 740,190"/>
+<polyline fill="none" stroke="#5B7A9D" stroke-width="1.6" points="500,380 440,380"/>
+<polyline fill="none" stroke="#5B7A9D" stroke-width="1.6" points="680,380 740,380"/>
+<polyline fill="none" stroke="#5B7A9D" stroke-width="1.6" points="920,200 980,200"/>
+<polyline fill="none" stroke="#5B7A9D" stroke-width="1.6" points="1070,248 1070,300"/>
+<rect x="20" y="30" width="180" height="92" rx="8" fill="#F7F9FC" stroke="#7C97B8" stroke-width="1.4"/>
+<path d="M20 62V38a8 8 0 0 1 8-8h164a8 8 0 0 1 8 8v24z" fill="#DCE6F2"/>
+<text x="110.0" y="51" text-anchor="middle" font-size="14" font-weight="700" fill="#0D1B2A">autor</text>
+<text x="30" y="80" font-size="10" fill="#5B7A9D">123</text><text x="56" y="80" font-size="13" fill="#1B263B" font-weight="700">id_autor</text>
+<line x1="20" y1="90" x2="200" y2="90" stroke="#C3D0E0"/>
+<text x="30" y="108" font-size="10" fill="#5B7A9D">A-Z</text><text x="56" y="108" font-size="13" fill="#1B263B" font-weight="400">nome</text>
+<rect x="20" y="190" width="180" height="92" rx="8" fill="#F7F9FC" stroke="#7C97B8" stroke-width="1.4"/>
+<path d="M20 222V198a8 8 0 0 1 8-8h164a8 8 0 0 1 8 8v24z" fill="#DCE6F2"/>
+<text x="110.0" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="#0D1B2A">editora</text>
+<text x="30" y="240" font-size="10" fill="#5B7A9D">123</text><text x="56" y="240" font-size="13" fill="#1B263B" font-weight="700">id_editora</text>
+<line x1="20" y1="250" x2="200" y2="250" stroke="#C3D0E0"/>
+<text x="30" y="268" font-size="10" fill="#5B7A9D">A-Z</text><text x="56" y="268" font-size="13" fill="#1B263B" font-weight="400">nome</text>
+<rect x="20" y="310" width="180" height="92" rx="8" fill="#F7F9FC" stroke="#7C97B8" stroke-width="1.4"/>
+<path d="M20 342V318a8 8 0 0 1 8-8h164a8 8 0 0 1 8 8v24z" fill="#DCE6F2"/>
+<text x="110.0" y="331" text-anchor="middle" font-size="14" font-weight="700" fill="#0D1B2A">idioma</text>
+<text x="30" y="360" font-size="10" fill="#5B7A9D">123</text><text x="56" y="360" font-size="13" fill="#1B263B" font-weight="700">id_idioma</text>
+<line x1="20" y1="370" x2="200" y2="370" stroke="#C3D0E0"/>
+<text x="30" y="388" font-size="10" fill="#5B7A9D">A-Z</text><text x="56" y="388" font-size="13" fill="#1B263B" font-weight="400">nome</text>
+<rect x="20" y="530" width="180" height="92" rx="8" fill="#F7F9FC" stroke="#7C97B8" stroke-width="1.4"/>
+<path d="M20 562V538a8 8 0 0 1 8-8h164a8 8 0 0 1 8 8v24z" fill="#DCE6F2"/>
+<text x="110.0" y="551" text-anchor="middle" font-size="14" font-weight="700" fill="#0D1B2A">genero</text>
+<text x="30" y="580" font-size="10" fill="#5B7A9D">123</text><text x="56" y="580" font-size="13" fill="#1B263B" font-weight="700">id_genero</text>
+<line x1="20" y1="590" x2="200" y2="590" stroke="#C3D0E0"/>
+<text x="30" y="608" font-size="10" fill="#5B7A9D">A-Z</text><text x="56" y="608" font-size="13" fill="#1B263B" font-weight="400">nome</text>
+<rect x="260" y="30" width="180" height="86" rx="8" fill="#F7F9FC" stroke="#7C97B8" stroke-width="1.4"/>
+<path d="M260 62V38a8 8 0 0 1 8-8h164a8 8 0 0 1 8 8v24z" fill="#DCE6F2"/>
+<text x="350.0" y="51" text-anchor="middle" font-size="14" font-weight="700" fill="#0D1B2A">livro_autor</text>
+<text x="270" y="80" font-size="10" fill="#5B7A9D">123</text><text x="296" y="80" font-size="13" fill="#1B263B" font-weight="700">id_livro</text>
+<text x="270" y="102" font-size="10" fill="#5B7A9D">123</text><text x="296" y="102" font-size="13" fill="#1B263B" font-weight="700">id_autor</text>
+<rect x="260" y="190" width="180" height="224" rx="8" fill="#F7F9FC" stroke="#7C97B8" stroke-width="1.4"/>
+<path d="M260 222V198a8 8 0 0 1 8-8h164a8 8 0 0 1 8 8v24z" fill="#DCE6F2"/>
+<text x="350.0" y="211" text-anchor="middle" font-size="14" font-weight="700" fill="#0D1B2A">livro</text>
+<text x="270" y="240" font-size="10" fill="#5B7A9D">123</text><text x="296" y="240" font-size="13" fill="#1B263B" font-weight="700">id_livro</text>
+<line x1="260" y1="250" x2="440" y2="250" stroke="#C3D0E0"/>
+<text x="270" y="268" font-size="10" fill="#5B7A9D">A-Z</text><text x="296" y="268" font-size="13" fill="#1B263B" font-weight="400">isbn</text>
+<text x="270" y="290" font-size="10" fill="#5B7A9D">A-Z</text><text x="296" y="290" font-size="13" fill="#1B263B" font-weight="400">titulo</text>
+<text x="270" y="312" font-size="10" fill="#5B7A9D">123</text><text x="296" y="312" font-size="13" fill="#1B263B" font-weight="400">ano</text>
+<text x="270" y="334" font-size="10" fill="#5B7A9D">123</text><text x="296" y="334" font-size="13" fill="#1B263B" font-weight="400">paginas</text>
+<text x="270" y="356" font-size="10" fill="#5B7A9D">A-Z</text><text x="296" y="356" font-size="13" fill="#1B263B" font-weight="400">descricao</text>
+<text x="270" y="378" font-size="10" fill="#5B7A9D">123</text><text x="296" y="378" font-size="13" fill="#1B263B" font-weight="400">id_idioma</text>
+<text x="270" y="400" font-size="10" fill="#5B7A9D">123</text><text x="296" y="400" font-size="13" fill="#1B263B" font-weight="400">id_editora</text>
+<rect x="260" y="530" width="180" height="86" rx="8" fill="#F7F9FC" stroke="#7C97B8" stroke-width="1.4"/>
+<path d="M260 562V538a8 8 0 0 1 8-8h164a8 8 0 0 1 8 8v24z" fill="#DCE6F2"/>
+<text x="350.0" y="551" text-anchor="middle" font-size="14" font-weight="700" fill="#0D1B2A">livro_genero</text>
+<text x="270" y="580" font-size="10" fill="#5B7A9D">123</text><text x="296" y="580" font-size="13" fill="#1B263B" font-weight="700">id_livro</text>
+<text x="270" y="602" font-size="10" fill="#5B7A9D">123</text><text x="296" y="602" font-size="13" fill="#1B263B" font-weight="700">id_genero</text>
+<rect x="500" y="90" width="180" height="158" rx="8" fill="#F7F9FC" stroke="#7C97B8" stroke-width="1.4"/>
+<path d="M500 122V98a8 8 0 0 1 8-8h164a8 8 0 0 1 8 8v24z" fill="#DCE6F2"/>
+<text x="590.0" y="111" text-anchor="middle" font-size="14" font-weight="700" fill="#0D1B2A">avaliacao</text>
+<text x="510" y="140" font-size="10" fill="#5B7A9D">123</text><text x="536" y="140" font-size="13" fill="#1B263B" font-weight="700">id_usuario</text>
+<text x="510" y="162" font-size="10" fill="#5B7A9D">123</text><text x="536" y="162" font-size="13" fill="#1B263B" font-weight="700">id_livro</text>
+<line x1="500" y1="172" x2="680" y2="172" stroke="#C3D0E0"/>
+<text x="510" y="190" font-size="10" fill="#5B7A9D">123</text><text x="536" y="190" font-size="13" fill="#1B263B" font-weight="400">nota</text>
+<text x="510" y="212" font-size="10" fill="#5B7A9D">A-Z</text><text x="536" y="212" font-size="13" fill="#1B263B" font-weight="400">resenha</text>
+<text x="510" y="234" font-size="10" fill="#5B7A9D">◷</text><text x="536" y="234" font-size="13" fill="#1B263B" font-weight="400">data_avaliacao</text>
+<rect x="500" y="340" width="180" height="136" rx="8" fill="#F7F9FC" stroke="#7C97B8" stroke-width="1.4"/>
+<path d="M500 372V348a8 8 0 0 1 8-8h164a8 8 0 0 1 8 8v24z" fill="#DCE6F2"/>
+<text x="590.0" y="361" text-anchor="middle" font-size="14" font-weight="700" fill="#0D1B2A">status_leitura</text>
+<text x="510" y="390" font-size="10" fill="#5B7A9D">123</text><text x="536" y="390" font-size="13" fill="#1B263B" font-weight="700">id_usuario</text>
+<text x="510" y="412" font-size="10" fill="#5B7A9D">123</text><text x="536" y="412" font-size="13" fill="#1B263B" font-weight="700">id_livro</text>
+<line x1="500" y1="422" x2="680" y2="422" stroke="#C3D0E0"/>
+<text x="510" y="440" font-size="10" fill="#5B7A9D">A-Z</text><text x="536" y="440" font-size="13" fill="#1B263B" font-weight="400">status</text>
+<text x="510" y="462" font-size="10" fill="#5B7A9D">◷</text><text x="536" y="462" font-size="13" fill="#1B263B" font-weight="400">atualizado_em</text>
+<rect x="740" y="140" width="180" height="268" rx="8" fill="#F7F9FC" stroke="#7C97B8" stroke-width="1.4"/>
+<path d="M740 172V148a8 8 0 0 1 8-8h164a8 8 0 0 1 8 8v24z" fill="#DCE6F2"/>
+<text x="830.0" y="161" text-anchor="middle" font-size="14" font-weight="700" fill="#0D1B2A">usuario</text>
+<text x="750" y="190" font-size="10" fill="#5B7A9D">123</text><text x="776" y="190" font-size="13" fill="#1B263B" font-weight="700">id_usuario</text>
+<line x1="740" y1="200" x2="920" y2="200" stroke="#C3D0E0"/>
+<text x="750" y="218" font-size="10" fill="#5B7A9D">A-Z</text><text x="776" y="218" font-size="13" fill="#1B263B" font-weight="400">nome</text>
+<text x="750" y="240" font-size="10" fill="#5B7A9D">A-Z</text><text x="776" y="240" font-size="13" fill="#1B263B" font-weight="400">email</text>
+<text x="750" y="262" font-size="10" fill="#5B7A9D">123</text><text x="776" y="262" font-size="13" fill="#1B263B" font-weight="400">id_cidade</text>
+<text x="750" y="284" font-size="10" fill="#5B7A9D">A-Z</text><text x="776" y="284" font-size="13" fill="#1B263B" font-weight="400">telefone</text>
+<text x="750" y="306" font-size="10" fill="#5B7A9D">A-Z</text><text x="776" y="306" font-size="13" fill="#1B263B" font-weight="400">celular</text>
+<text x="750" y="328" font-size="10" fill="#5B7A9D">A-Z</text><text x="776" y="328" font-size="13" fill="#1B263B" font-weight="400">logradouro</text>
+<text x="750" y="350" font-size="10" fill="#5B7A9D">A-Z</text><text x="776" y="350" font-size="13" fill="#1B263B" font-weight="400">numero</text>
+<text x="750" y="372" font-size="10" fill="#5B7A9D">A-Z</text><text x="776" y="372" font-size="13" fill="#1B263B" font-weight="400">bairro</text>
+<text x="750" y="394" font-size="10" fill="#5B7A9D">A-Z</text><text x="776" y="394" font-size="13" fill="#1B263B" font-weight="400">cep</text>
+<rect x="980" y="140" width="180" height="114" rx="8" fill="#F7F9FC" stroke="#7C97B8" stroke-width="1.4"/>
+<path d="M980 172V148a8 8 0 0 1 8-8h164a8 8 0 0 1 8 8v24z" fill="#DCE6F2"/>
+<text x="1070.0" y="161" text-anchor="middle" font-size="14" font-weight="700" fill="#0D1B2A">cidade</text>
+<text x="990" y="190" font-size="10" fill="#5B7A9D">123</text><text x="1016" y="190" font-size="13" fill="#1B263B" font-weight="700">id_cidade</text>
+<line x1="980" y1="200" x2="1160" y2="200" stroke="#C3D0E0"/>
+<text x="990" y="218" font-size="10" fill="#5B7A9D">A-Z</text><text x="1016" y="218" font-size="13" fill="#1B263B" font-weight="400">nome</text>
+<text x="990" y="240" font-size="10" fill="#5B7A9D">123</text><text x="1016" y="240" font-size="13" fill="#1B263B" font-weight="400">id_estado</text>
+<rect x="980" y="300" width="180" height="114" rx="8" fill="#F7F9FC" stroke="#7C97B8" stroke-width="1.4"/>
+<path d="M980 332V308a8 8 0 0 1 8-8h164a8 8 0 0 1 8 8v24z" fill="#DCE6F2"/>
+<text x="1070.0" y="321" text-anchor="middle" font-size="14" font-weight="700" fill="#0D1B2A">estado</text>
+<text x="990" y="350" font-size="10" fill="#5B7A9D">123</text><text x="1016" y="350" font-size="13" fill="#1B263B" font-weight="700">id_estado</text>
+<line x1="980" y1="360" x2="1160" y2="360" stroke="#C3D0E0"/>
+<text x="990" y="378" font-size="10" fill="#5B7A9D">A-Z</text><text x="1016" y="378" font-size="13" fill="#1B263B" font-weight="400">uf</text>
+<text x="990" y="400" font-size="10" fill="#5B7A9D">A-Z</text><text x="1016" y="400" font-size="13" fill="#1B263B" font-weight="400">nome</text>
+<rect x="960" y="440" width="200" height="218" rx="8" fill="#F7F9FC" stroke="#7C97B8" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M960 472V448a8 8 0 0 1 8-8h184a8 8 0 0 1 8 8v24z" fill="#DCE6F2"/>
+<text x="1060.0" y="461" text-anchor="middle" font-size="14" font-weight="700" fill="#0D1B2A">vw_livro_estatisticas</text>
+<text x="970" y="490" font-size="10" fill="#5B7A9D">123</text><text x="996" y="490" font-size="13" fill="#1B263B" font-weight="400">id_livro</text>
+<text x="970" y="512" font-size="10" fill="#5B7A9D">A-Z</text><text x="996" y="512" font-size="13" fill="#1B263B" font-weight="400">titulo</text>
+<text x="970" y="534" font-size="10" fill="#5B7A9D">123</text><text x="996" y="534" font-size="13" fill="#1B263B" font-weight="400">nota_media</text>
+<text x="970" y="556" font-size="10" fill="#5B7A9D">123</text><text x="996" y="556" font-size="13" fill="#1B263B" font-weight="400">total_avaliacoes</text>
+<text x="970" y="578" font-size="10" fill="#5B7A9D">123</text><text x="996" y="578" font-size="13" fill="#1B263B" font-weight="400">total_leitores</text>
+<text x="970" y="600" font-size="10" fill="#5B7A9D">123</text><text x="996" y="600" font-size="13" fill="#1B263B" font-weight="400">qtd_lendo</text>
+<text x="970" y="622" font-size="10" fill="#5B7A9D">123</text><text x="996" y="622" font-size="13" fill="#1B263B" font-weight="400">qtd_lido</text>
+<text x="970" y="644" font-size="10" fill="#5B7A9D">123</text><text x="996" y="644" font-size="13" fill="#1B263B" font-weight="400">qtd_quero_ler</text>
+<circle cx="260" cy="70" r="4.5" fill="#415A77"/>
+<circle cx="350" cy="118" r="4.5" fill="#415A77"/>
+<circle cx="260" cy="230" r="4.5" fill="#415A77"/>
+<path d="M200 230l6 -5l6 5l-6 5z" fill="#fff" stroke="#415A77" stroke-width="1.4"/>
+<circle cx="260" cy="350" r="4.5" fill="#415A77"/>
+<path d="M200 350l6 -5l6 5l-6 5z" fill="#fff" stroke="#415A77" stroke-width="1.4"/>
+<circle cx="350" cy="530" r="4.5" fill="#415A77"/>
+<circle cx="260" cy="570" r="4.5" fill="#415A77"/>
+<circle cx="500" cy="200" r="4.5" fill="#415A77"/>
+<circle cx="680" cy="180" r="4.5" fill="#415A77"/>
+<circle cx="500" cy="380" r="4.5" fill="#415A77"/>
+<circle cx="680" cy="380" r="4.5" fill="#415A77"/>
+<circle cx="920" cy="200" r="4.5" fill="#415A77"/>
+<path d="M980 200l-6 -5l-6 5l6 5z" fill="#fff" stroke="#415A77" stroke-width="1.4"/>
+<circle cx="1070" cy="248" r="4.5" fill="#415A77"/>
+</svg>
