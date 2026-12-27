@@ -193,7 +193,7 @@ figure.unica .quadro{background:transparent;border:0;min-height:0}
 figure.larga{grid-column:1/-1}
 figure.der{max-width:520px}
 figure.claro .quadro{background:#FFFFFF;padding:12px}
-figure.claro a{display:block;width:100%}
+figure.claro a,figure.larga a{display:block;width:100%}
 /* ===== Liquid Glass (adaptado da skill liquid-glass para a web) =====
    Regra da skill: vidro só na camada de navegação (barra do topo, abas, botões);
    o conteúdo (cartões, tabela, gráficos) continua sólido. */
@@ -564,8 +564,12 @@ figure.claro a{display:block;width:100%}
       </div>
       <div class="tags"><span>Python</span><span>RAG</span><span>FastAPI</span><span>Gemini</span><span>BM25</span><span>Guardrails</span><span>SQLite</span><span>Pytest</span></div>
       <div class="tags" style="gap:10px">
+        <a class="repo" href="https://compliance-ptbr-web.vercel.app/" target="_blank" rel="noopener">demonstração online ↗ <span>Vercel</span></a>
         <a class="repo" href="https://github.com/theoseraphim/compliance-ptbr-server" target="_blank" rel="noopener">projeto do time ↗ <span>compliance-ptbr-server</span></a>
         <a class="repo" href="https://github.com/joaocoelho77/compliance-que-fala-portugues" target="_blank" rel="noopener">primeira versão ↗ <span>compliance-que-fala-portugues</span></a>
+      </div>
+      <div class="midias">
+        <figure class="larga"><div class="quadro"><a href="https://compliance-ptbr-web.vercel.app/" target="_blank" rel="noopener"><img src="assets/assets/compliance-demo.jpg" alt="Tela da demonstração THJK Compliance: chat Pergunte à Lina, com escolha da data da consulta" loading="lazy" onerror="this.closest('figure').classList.add('vazio')"></a><span class="aviso">assets/assets/compliance-demo.jpg</span></div><figcaption>Prévia da demonstração: tela inicial do chat com a assistente Lina</figcaption></figure>
       </div>
     </div>
   </article>
